@@ -12,7 +12,7 @@ const root = document.getElementById("root");
 try {
   const [{mount}, htmlResponse] = await Promise.all([
     import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js"),
-    fetch("../index.html")
+    fetch("../index.html?v=2")
   ]);
   if (!htmlResponse.ok) throw Error("Cannot load exhibit");
   const base = new URL("../", location.href).href;
@@ -22,9 +22,9 @@ try {
   mount({
     entrypoint: "web/streamlit/app.py",
     files: {
-      "web/streamlit/app.py": {url: new URL("app.py", location.href).href},
+      "web/streamlit/app.py": {url: new URL("app.py?v=2", location.href).href},
       "web/index.html": index,
-      "web/data/manifest.json": {url: new URL("data/manifest.json", base).href}
+      "web/data/manifest.json": {url: new URL("data/manifest.json?v=2", base).href}
     },
     streamlitConfig: {"client.toolbarMode":"viewer","theme.base":"light","browser.gatherUsageStats":false}
   }, root);

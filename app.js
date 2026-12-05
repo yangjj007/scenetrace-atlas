@@ -153,7 +153,7 @@
   async function start() {
     try {
       const injected = window.SCENETRACE_DATA;
-      const data = injected || await fetch(new URL("data/manifest.json", document.baseURI)).then(response => {
+      const data = injected || await fetch(new URL("data/manifest.json?v=2", document.baseURI)).then(response => {
         if (!response.ok) throw new Error("Manifest unavailable");
         return response.json();
       });
@@ -170,7 +170,7 @@
       for (const scene of state.scenes) {
         sceneById.set(scene.id, scene);
         for (const image of scene.images) {
-          state.all.push({ id: scene.id + "/" + image.source, src: new URL(image.src, document.baseURI).href, sceneId: scene.id, source: image.source, label: sourceName(image.source), title: scene.title });
+          state.all.push({ id: scene.id + "/" + image.source, src: new URL(image.src, document.baseURI).href, sceneId: scene.id, source: image.source, label: sourceName(image.source), title: scene.title, tileIndex: state.all.length });
         }
       }
       byId("total-images").textContent = formatted(data.release.images);
@@ -179,7 +179,7 @@
       byId("sample-description").textContent = "The atlas shows " + formatted(state.all.length) + " images from " + formatted(state.scenes.length) + " complete scenes. The primary dataset contains " + formatted(data.release.images) + " images across " + formatted(data.release.scenes) + " matched scenes. Filter the atlas by source, then select a photo to compare all ten views of its scene.";
       if (!window.SceneBubbles?.mount) throw new Error("Atlas renderer unavailable");
       if (atlas) atlas.destroy();
-      atlas = window.SceneBubbles.mount(byId("bubble-host"), { onPick: item => inspect(item), onHover: item => caption(item), onReady: () => {} });
+      atlas = window.SceneBubbles.mount(byId("bubble-host"), { preview: data.preview, onPick: item => inspect(item), onHover: item => caption(item) });
       byId("load-error").hidden = true;
       applyFilter();
     } catch (error) {

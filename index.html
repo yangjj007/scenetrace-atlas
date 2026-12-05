@@ -7,36 +7,53 @@
   <meta name="description" content="Explore matched camera photographs and AI-generated images in the SceneTrace-10k dataset.">
   <title>SceneTrace — Image Atlas</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="streamlit-bridge.js" defer></script>
-  <script src="bubbles.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="streamlit-bridge.js?v=2" defer></script>
+  <script src="bubbles.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#atlas">Skip to the image atlas</a>
-  <header class="masthead">
-    <div class="shell masthead-in">
-      <a class="wordmark" href="#top" aria-label="SceneTrace home"><span class="orbit-logo" aria-hidden="true"><i></i><i></i><i></i></span>SceneTrace</a>
-      <nav aria-label="Main navigation">
-        <a class="nav-current" href="#atlas">Image atlas</a>
-        <button class="nav-link js-notes" type="button">Dataset notes <span aria-hidden="true">↗</span></button>
-      </nav>
-    </div>
-  </header>
-  <main id="top" class="shell">
+  <main id="top">
     <section class="intro" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <h1 id="intro-title">One scene.<br><em>Ten perspectives.</em></h1>
-        <p>One camera photograph meets nine AI interpretations of the same scene. Explore how the source changes what you see.</p>
+      <header class="masthead">
+        <div class="shell masthead-in">
+          <a class="wordmark" href="#top" aria-label="SceneTrace home"><span class="orbit-logo" aria-hidden="true"><i></i><i></i><i></i></span>SceneTrace</a>
+          <nav aria-label="Main navigation">
+            <a class="nav-current" href="#atlas">Image atlas <span aria-hidden="true">↓</span></a>
+            <button class="nav-link js-notes" type="button">Dataset notes <span aria-hidden="true">↗</span></button>
+          </nav>
+        </div>
+      </header>
+      <div class="shell intro-story">
+        <div class="intro-copy">
+          <p class="project-name">SceneTrace-10k</p>
+          <h1 id="intro-title">One scene.<br><em>Ten perspectives.</em></h1>
+          <p class="lede">Explore one camera photograph and nine AI interpretations of the same scene, side by side.</p>
+        </div>
+        <figure class="cover-figure">
+          <div class="orbits">
+            <div class="orbit-line orbit-a" aria-hidden="true"></div><div class="orbit-line orbit-b" aria-hidden="true"></div>
+            <img class="cover-photo primary-photo" src="media/r000da54ft--raise.webp" width="224" height="224" alt="The original RAISE photograph of cherry blossoms by a sports field">
+            <img class="cover-photo satellite satellite-a" src="media/r000da54ft--dalle3.webp" width="224" height="224" alt="DALL·E 3 interpretation of the same cherry-blossom scene">
+            <img class="cover-photo satellite satellite-b" src="media/r000da54ft--midjourney-v5.webp" width="224" height="224" alt="Midjourney v5 interpretation of the cherry blossoms">
+            <img class="cover-photo satellite satellite-c" src="media/r000da54ft--stable-diffusion-xl.webp" width="224" height="224" alt="Stable Diffusion XL interpretation of the cherry blossoms">
+            <img class="cover-photo satellite satellite-d" src="media/r000da54ft--firefly.webp" width="224" height="224" alt="Adobe Firefly interpretation of the cherry blossoms">
+          </div>
+          <figcaption>Blossoms by the sports field</figcaption>
+        </figure>
       </div>
-      <div class="release" aria-label="Full primary dataset">
-        <span class="release-label">SceneTrace-10k <span>/</span> Primary dataset</span>
-        <dl><div><dt>Images</dt><dd id="total-images">8,590</dd></div><div><dt>Scenes</dt><dd id="total-scenes">859</dd></div><div><dt>Generators</dt><dd id="total-generators">9</dd></div></dl>
+      <div class="shell intro-bottom">
+        <div class="release" aria-label="Full primary dataset">
+          <span class="release-label">Primary dataset</span>
+          <dl><div><dt>Images</dt><dd id="total-images">8,590</dd></div><div><dt>Scenes</dt><dd id="total-scenes">859</dd></div><div><dt>Generators</dt><dd id="total-generators">9</dd></div></dl>
+        </div>
+        <a class="explore-link" href="#atlas">Explore the atlas <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <section class="exhibit" id="atlas" aria-labelledby="atlas-title">
       <div class="exhibit-tools">
-        <div class="section-name"><span class="small-orbit" aria-hidden="true"></span><h2 id="atlas-title">Image atlas</h2></div>
+        <div class="section-name"><h2 id="atlas-title">Image atlas</h2><div id="count" role="status" aria-live="polite">Loading atlas…</div></div>
         <div class="filter-tools">
           <div class="segment" role="group" aria-label="Image source">
             <button type="button" data-filter="all" aria-pressed="true">All sources</button>
@@ -47,7 +64,6 @@
         </div>
       </div>
       <div class="field">
-        <div class="field-top"><div class="field-name"><span></span> Matched-scene collection</div><div id="count" role="status" aria-live="polite">Loading atlas…</div></div>
         <div class="stage">
           <div id="bubble-host" aria-label="Interactive photographic atlas"></div>
           <div class="medallion" aria-hidden="true"><strong>Scene<br>Trace-10k</strong></div>
@@ -55,12 +71,11 @@
         </div>
         <div class="field-foot">
           <div class="hint"><span aria-hidden="true" class="cursor-icon"></span><span id="hover-caption"><span class="desktop-hint">Hover to magnify. </span>Select a photo to compare.</span></div>
-          <button id="compare" type="button" disabled>Compare a scene <span aria-hidden="true">↗</span></button>
+          <div class="field-actions"><button type="button" class="credits js-notes">Image credits</button><button id="compare" type="button" disabled>Compare a scene <span aria-hidden="true">↗</span></button></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="shell site-foot"><span>DATA602 <b>·</b> Group 8</span><button type="button" class="js-notes">Sources &amp; image credits <span aria-hidden="true">↗</span></button></footer>
   <dialog id="inspector" class="sheet" aria-labelledby="inspector-title">
     <div class="sheet-inner"><div class="sheet-top"><span>Scene comparison</span><button data-close type="button" class="close" aria-label="Close scene comparison">×</button></div>
       <h2 id="inspector-title">Matched scene</h2>
