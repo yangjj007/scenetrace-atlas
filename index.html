@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Explore matched camera photographs and AI-generated images in the SceneTrace-10k dataset.">
+  <title>SceneTrace — Image Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="streamlit-bridge.js" defer></script>
+  <script src="bubbles.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#atlas">Skip to the image atlas</a>
+  <header class="masthead">
+    <div class="shell masthead-in">
+      <a class="wordmark" href="#top" aria-label="SceneTrace home"><span class="orbit-logo" aria-hidden="true"><i></i><i></i><i></i></span>SceneTrace</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-current" href="#atlas">Image atlas</a>
+        <button class="nav-link js-notes" type="button">Dataset notes <span aria-hidden="true">↗</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">One scene.<br><em>Ten perspectives.</em></h1>
+        <p>One camera photograph meets nine AI interpretations of the same scene. Explore how the source changes what you see.</p>
+      </div>
+      <div class="release" aria-label="Full primary dataset">
+        <span class="release-label">SceneTrace-10k <span>/</span> Primary dataset</span>
+        <dl><div><dt>Images</dt><dd id="total-images">8,590</dd></div><div><dt>Scenes</dt><dd id="total-scenes">859</dd></div><div><dt>Generators</dt><dd id="total-generators">9</dd></div></dl>
+      </div>
+    </section>
+    <section class="exhibit" id="atlas" aria-labelledby="atlas-title">
+      <div class="exhibit-tools">
+        <div class="section-name"><span class="small-orbit" aria-hidden="true"></span><h2 id="atlas-title">Image atlas</h2></div>
+        <div class="filter-tools">
+          <div class="segment" role="group" aria-label="Image source">
+            <button type="button" data-filter="all" aria-pressed="true">All sources</button>
+            <button type="button" data-filter="camera" aria-pressed="false">Camera</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+          </div>
+          <label class="generator-select" for="generator"><select id="generator" aria-label="Filter by generator" disabled><option value="">All generators</option></select><span class="chevron" aria-hidden="true"></span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-top"><div class="field-name"><span></span> Matched-scene collection</div><div id="count" role="status" aria-live="polite">Loading atlas…</div></div>
+        <div class="stage">
+          <div id="bubble-host" aria-label="Interactive photographic atlas"></div>
+          <div class="medallion" aria-hidden="true"><strong>Scene<br>Trace-10k</strong></div>
+          <div id="load-error" class="load-error" role="alert" hidden><p>The photo collection could not load.</p><button type="button" id="retry">Try again</button></div>
+        </div>
+        <div class="field-foot">
+          <div class="hint"><span aria-hidden="true" class="cursor-icon"></span><span id="hover-caption"><span class="desktop-hint">Hover to magnify. </span>Select a photo to compare.</span></div>
+          <button id="compare" type="button" disabled>Compare a scene <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-foot"><span>DATA602 <b>·</b> Group 8</span><button type="button" class="js-notes">Sources &amp; image credits <span aria-hidden="true">↗</span></button></footer>
+  <dialog id="inspector" class="sheet" aria-labelledby="inspector-title">
+    <div class="sheet-inner"><div class="sheet-top"><span>Scene comparison</span><button data-close type="button" class="close" aria-label="Close scene comparison">×</button></div>
+      <h2 id="inspector-title">Matched scene</h2>
+      <p id="scene-prompt" class="scene-prompt"></p>
+      <div class="image-pair">
+        <figure><div class="pair-head"><span class="swatch real"></span>Camera photograph</div><img id="real-image" alt=""><figcaption><span>RAISE</span><span id="real-metric"></span></figcaption></figure>
+        <figure><div class="pair-head"><span class="swatch generated"></span>AI interpretation</div><img id="ai-image" alt=""><figcaption><span id="ai-source"></span><span id="ai-metric"></span></figcaption></figure>
+      </div>
+      <div class="source-strip" aria-label="Compare the camera photo with a generator"><div class="strip-label">Compare generator</div><div id="generator-strip" role="group" aria-label="Choose an AI counterpart"></div></div>
+      <div class="inspector-foot"><span id="scene-ref"></span><div class="scene-nav"><button type="button" id="prev-scene" aria-label="Previous scene">←</button><span id="scene-position"></span><button type="button" id="next-scene" aria-label="Next scene">→</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="notes" class="sheet note-sheet" aria-labelledby="notes-title">
+    <div class="sheet-inner"><div class="sheet-top"><span>Dataset notes</span><button type="button" class="close" data-close aria-label="Close dataset notes">×</button></div>
+      <h2 id="notes-title">Behind the atlas.</h2>
+      <p class="lead">What stays recognizable when nine generators interpret the same photographed scene?</p>
+      <p>Each scene pairs one RAISE camera photograph with nine Synthbuster images linked by a shared scene description. Compare them side by side to study composition, detail and texture.</p>
+      <div class="note-block"><h3>Exhibit selection</h3><p id="sample-description">The atlas displays a curated selection of complete scenes from the 859-scene primary dataset.</p></div>
+      <div class="note-block"><h3>Camera photographs</h3><p>© 2014 MMLAB. Dang-Nguyen et al., <cite>RAISE: A Raw Images Dataset for Digital Image Forensics</cite> (ACM MMSys, 2015). Display copies are resized derivatives for non-commercial educational use.</p><div class="links"><a href="http://mmlab.science.unitn.it/RAISE/" target="_blank" rel="noopener noreferrer">Original RAISE site ↗</a><a href="licenses/RAISE_License.pdf" target="_blank" rel="noopener noreferrer">Full RAISE license ↗</a></div></div>
+      <div class="note-block"><h3>AI-generated images</h3><p>Quentin Bammey, <cite>Synthbuster: Towards Detection of Diffusion Model Generated Images</cite> (2023). Resized display copies are shared under CC BY-NC-SA 4.0.</p><div class="links"><a href="https://zenodo.org/records/10066460" target="_blank" rel="noopener noreferrer">Synthbuster archive ↗</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 ↗</a></div></div>
+    </div>
+  </dialog>
+</body>
+</html>
