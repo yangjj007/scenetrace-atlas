@@ -28,7 +28,14 @@ st.markdown("""
 main .block-container, [data-testid="stMainBlockContainer"] {
     padding: 0 !important; max-width: none !important;
 }
-iframe[title$="scenetrace_atlas"] { display: block; border: 0; }
+iframe[title$="scenetrace_atlas"] {
+    display: block;
+    width: 100%;
+    height: 100vh !important;
+    height: 100dvh !important;
+    border: 0;
+}
+[data-testid="stAppViewContainer"] [data-testid="stVerticalBlock"] { gap: 0; }
 </style>
 """, unsafe_allow_html=True)
 

@@ -33,3 +33,9 @@ The build script rejects incomplete source sets, duplicate feature identities, r
 ## Published app
 
 The public gallery served all 440 thumbnail URLs as WebP images. In the browser, the Camera filter showed 44 images, the AI filter 396, and a single generator 44. Switching the cherry-blossom comparison from DALL·E 2 to SDXL changed its displayed entropy from 7.67 to 7.53 bits while the camera reference stayed at 7.71 bits. The Streamlit edition opened the same comparison in its live component. Desktop mouse selection, keyboard opening and the 390-pixel mobile layout were also checked.
+
+## Full-screen interaction
+
+At 1440 × 900 and 390 × 844, a one-viewport scroll moved from the cover to an atlas canvas exactly as wide and tall as the viewport. The desktop Streamlit component also occupied its entire 1280 × 800 host viewport. Opening a scene, switching its generator, stepping to the next scene and closing the comparison preserved the scroll position.
+
+All 440 tiles in the circular preview sheet were matched back to their individual WebP images by comparing the center crops. Larger circles and the hovered photo request the individual image for extra detail. The ambient animation pauses when the atlas is offscreen or a dialog is open. The reduced-motion setting leaves photo positions stationary.

@@ -6,7 +6,7 @@ An interactive exhibition of matched photographs and generated images for the DA
 
 ## Explore
 
-Move over a bubble and click or tap it to inspect its scene. Filter the atlas by source or generator. In the scene comparison, keep the original photograph in view while switching the generated counterpart. The displayed examples form a curated exhibition from the 859-scene primary cohort.
+Scroll past the introduction to enter the full-screen atlas. Move the pointer over the floating photographs to magnify a local group, then click or tap one to inspect its scene. Filter by source or generator. In the scene comparison, keep the original photograph in view while switching the generated counterpart. The displayed examples form a curated exhibition from the 859-scene primary cohort.
 
 ## Run with Streamlit
 

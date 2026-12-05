@@ -15,7 +15,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 RELEASE_REVISION = "fbc2905f10d3ee39ddf5cf13892e10e226514c1d"
@@ -92,8 +92,10 @@ All data provided in the 'RAISE' are made freely available for scientific, non-c
 5. All rights not expressly granted to you are reserved by the authors."""
 
 def metadata(source):
-    if source == "raise":
+    if source in ("raise", "contact-sheet"):
         rights = RAISE_TERMS + " " + RAISE_LICENSE + " | Dang-Nguyen et al., RAISE: A Raw Images Dataset for Digital Image Forensics (2015), DOI 10.1145/2713168.2713194."
+        if source == "contact-sheet":
+            rights = "Camera photographs: " + rights + " | Generated photographs: Quentin Bammey, Synthbuster (2023), https://doi.org/10.5281/zenodo.10066460, CC BY-NC-SA 4.0, " + SYNTH_LICENSE
     else:
         rights = "Quentin Bammey, Synthbuster (2023), https://doi.org/10.5281/zenodo.10066460. CC BY-NC-SA 4.0, " + SYNTH_LICENSE
     rights += " | Adaptation: normalized square RGB exhibit preview encoded to WebP."
@@ -105,6 +107,23 @@ def rows(path):
 
 def sha(path):
     return sha256(path.read_bytes()).hexdigest()
+
+def build_preview(scenes):
+    # Tiles follow manifest order, before the browser ranks or filters the photos.
+    images = [image for scene in scenes for image in scene["images"]]
+    columns, tile = 22, 96
+    mask = Image.new("L", (tile * 4, tile * 4))
+    ImageDraw.Draw(mask).ellipse((1, 1, mask.width - 2, mask.height - 2), fill=255)
+    mask = mask.resize((tile, tile), Image.Resampling.LANCZOS)
+    sheet = Image.new("RGBA", (columns * tile, ((len(images) + columns - 1) // columns) * tile))
+    for index, image in enumerate(images):
+        with Image.open(WEB / image["src"]) as source:
+            circle = source.convert("RGBA").resize((tile, tile), Image.Resampling.LANCZOS)
+        circle.putalpha(mask)
+        sheet.paste(circle, (index % columns * tile, index // columns * tile))
+    path = "data/bubble-previews.webp"
+    sheet.save(WEB / path, quality=75, method=5, xmp=metadata("contact-sheet"))
+    return {"src": path + "?v=" + sha(WEB / path)[:12], "columns": columns, "tile": tile}
 
 def build(repo):
     base = repo / ".cache/scenetrace-10k/full-study"
@@ -165,6 +184,7 @@ def build(repo):
                 images.append({"source":gen,"src":src,"entropy":round(float(row["entropy"]),4),"edgeDensity":round(float(row["edge_density"]),6)})
             scenes.append({"id":scene,"title":title,"prompt":coverage[scene]["prompt"].strip(),"images":images})
     mf={"release":release,"sources":[{"id":k,"label":v} for k,v in SOURCES.items()],"scenes":scenes}
+    mf["preview"] = build_preview(scenes)
     (WEB/"data/manifest.json").write_text(json.dumps(mf,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(f"Verified {gen_count['raise']} camera photographs and {len(records)-gen_count['raise']} generated images in {len(primary)} release scenes.")
     print(f"Exported {len(scenes)*len(SOURCES)} thumbnails in {len(scenes)} reviewed scenes ({total_size:,} bytes).")
