@@ -4,6 +4,16 @@
   let connected = false;
   let previousHeight = 0;
 
+  // A virtual component may use a remote base URL for its pictures and scripts.
+  // Keep section links within the currently mounted exhibit.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.('a[href^="#"]');
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ block: "start" });
+  });
+
   function send(type, details = {}) {
     window.parent.postMessage({ isStreamlitMessage: true, type, ...details }, "*");
   }
