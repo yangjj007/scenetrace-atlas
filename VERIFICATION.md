@@ -1,0 +1,31 @@
+# Exhibit verification
+
+## Scope
+
+The gallery shows 44 reviewed complete scenes from the 859-scene primary release, with one camera image and nine generated images per scene. A bubble identifies one image. Circle size and screen position are compositional. The sample supports inspecting individual comparisons and does not estimate a detector’s accuracy.
+
+## Design choice
+
+Two candidate views informed the implementation. A metric plot would show whether a generator’s edge density or image entropy moves up or down across scenes. The matched-image atlas instead lets a viewer select a specific image and compare its appearance with the camera reference for that same scene. The atlas better serves the question about visual variation under a shared description and preserves the visual vocabulary of slide 2.
+
+## Checks performed
+
+1. Counted actual primary PNG members across the camera and nine generator archives and cross-checked their identities against the independently read feature rows. Found **859 distinct camera scenes**, **9 generators**, and **7,731 generated images**. Every generator has exactly 859 images. This yields **8,590 primary images**. Around **10k** in the dataset name includes additional renderings and pilot images beyond this primary comparison.
+2. Checked the release checksums of the coverage and feature CSVs against the pinned checksum inventory. Verified the source PNG SHA-256 for **all 440 exhibited images** before re-encoding. Compared hashes with the original slide sample wherever the selection overlapped. The exhibit contains exactly 44 thumbnails for each of 10 sources, with no repeated paths or missing members.
+3. Recomputed two visual measurements directly from the original normalized pixels of the cherry-blossom scene `r000da54ft` using the project’s feature extractor. The values below agree with the manifest to its displayed precision.
+
+| Source | Tonal entropy (bits) | Edge density (fraction of pixels) |
+|---|---:|---:|
+| RAISE camera | 7.7087 | 0.227280 |
+| DALL·E 2 | 7.6726 | 0.197046 |
+| Stable Diffusion XL | 7.5298 | 0.060268 |
+
+Entropy uses a 256-bin grayscale histogram and a base-two logarithm. Edge density is the fraction of pixels where the sum of absolute horizontal and vertical grayscale gradients exceeds 0.15. Feature values come from the original 224 × 224 normalized PNGs. WebP encoding is a display-only adaptation.
+
+## Edge cases and corrections
+
+- Six of the original 44 slide candidates had a positive prompt-people flag. The visual check also found a skateboarder in a group with a negative flag. A source-level flag alone missed this case. Reviewed all ten images of each candidate set on contact sheets. Selected 29 original slide scenes and 15 additional verified scene families from the same release, excluding flagged scenes and ambiguous subjects. The public sample uses a fixed allowlist.
+- Tested an unrecognized source ID against all 44 families. No generated records matched. A valid camera-only filter contains exactly 44 photos; each single generator filter also contains exactly 44 generated images.
+- Confirmed that every emitted WebP opens at 224 × 224 pixels, every prompt and title is populated, and each image carries source-specific rights metadata. The 440 thumbnails occupy 4,291,982 bytes.
+
+The build script rejects incomplete source sets, duplicate feature identities, release checksum mismatches, unexpected image dimensions and stale media from a different selection. The exhibit can be served using the included assets without access to the team’s private dataset.
