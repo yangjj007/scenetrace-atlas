@@ -29,3 +29,7 @@ Entropy uses a 256-bin grayscale histogram and a base-two logarithm. Edge densit
 - Confirmed that every emitted WebP opens at 224 × 224 pixels, every prompt and title is populated, and each image carries source-specific rights metadata. The 440 thumbnails occupy 4,291,982 bytes.
 
 The build script rejects incomplete source sets, duplicate feature identities, release checksum mismatches, unexpected image dimensions and stale media from a different selection. The exhibit can be served using the included assets without access to the team’s private dataset.
+
+## Published app
+
+The public gallery served all 440 thumbnail URLs as WebP images. In the browser, the Camera filter showed 44 images, the AI filter 396, and a single generator 44. Switching the cherry-blossom comparison from DALL·E 2 to SDXL changed its displayed entropy from 7.67 to 7.53 bits while the camera reference stayed at 7.71 bits. The Streamlit edition opened the same comparison in its live component. Desktop mouse selection, keyboard opening and the 390-pixel mobile layout were also checked.

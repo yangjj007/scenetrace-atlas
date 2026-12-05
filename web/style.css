@@ -104,6 +104,7 @@ body:has(dialog[open]) { overflow:hidden; }
 .image-pair figure img { display:block; width:100%; max-height:clamp(175px,31vh,290px); aspect-ratio:1; object-fit:contain; border-radius:9px; background:#e6e9e1; }
 .image-pair figure figcaption { font-size:11px; padding:7px 0 5px; line-height:1.25; }
 .image-pair figure figcaption span:nth-child(2) { color:var(--muted); }
+.metric-explainer { font-size:11px; line-height:1.45; color:var(--muted); margin:3px 0 6px; }
 .source-strip { margin:12px 0 15px; }
 .strip-label { font-size:12px; font-weight:600; margin-bottom:7px; }
 #generator-strip { display:flex; flex-wrap:wrap; gap:5px; }
@@ -161,6 +162,7 @@ body:has(dialog[open]) { overflow:hidden; }
   .filter-tools { flex:1; justify-content:flex-end; flex-wrap:wrap; }
   .segment button { font-size:11px; padding:7px 8px; }
   .generator-select select { width:112px; height:31px; font-size:11px; }
+  .exhibit:not([data-mode="ai"]) .generator-select { display:none; }
   .generator-select .chevron { top:11px; }
   .field-foot { padding:0 12px; gap:5px; }
   .desktop-hint { display:none; }
