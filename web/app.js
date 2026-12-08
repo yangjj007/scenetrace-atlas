@@ -4,14 +4,16 @@
   const byId = id => document.getElementById(id);
   const sourceButtons = [...document.querySelectorAll("[data-filter]")];
   const select = byId("generator");
+  const cohort = byId("cohort");
   const inspector = byId("inspector");
   const notes = byId("notes");
   const formatter = new Intl.NumberFormat("en-US");
+  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
   const state = { mode: "all", generator: "", scenes: [], all: [], shown: [], viewed: null, counterpart: null };
   const sourceNames = new Map();
   const sceneById = new Map();
   const previousFocus = new WeakMap();
-  let atlas;
+  let atlas, manifest;
 
   function formatted(value) { return formatter.format(value); }
   function sourceName(source) { return sourceNames.get(source) || (source === "raise" ? "RAISE" : source); }
@@ -62,7 +64,8 @@
     select.value = state.generator;
     atlas.setItems(state.shown);
     const scenes = new Set(state.shown.map(item => item.sceneId)).size;
-    byId("count").textContent = formatted(state.shown.length) + " images · " + formatted(scenes) + " scenes";
+    byId("count").textContent = formatted(state.shown.length) + " images · " + formatted(scenes) +
+      " of " + formatted(manifest[cohort.value].release.scenes) + " scenes";
     byId("compare").disabled = !state.shown.length;
     caption(null);
     if (!state.shown.length) byId("hover-caption").textContent = "No photos match this selection.";
@@ -80,11 +83,14 @@
     state.mode = "ai";
     applyFilter();
   });
+  cohort.addEventListener("change", activateCohort);
 
   function metricLabel(image) {
-    return typeof image?.entropy === "number" && Number.isFinite(image.entropy)
-      ? "Entropy " + image.entropy.toFixed(2) + " bits"
-      : "";
+    if (!image) return "";
+    const parts = [];
+    if (Number.isFinite(image.entropy)) parts.push("Entropy " + image.entropy.toFixed(2) + " bits");
+    if (Number.isFinite(image.edgeDensity)) parts.push("Edges " + percent.format(image.edgeDensity));
+    return parts.join(" · ");
   }
   function imageInto(id, record, alt) {
     const image = byId(id);
@@ -111,6 +117,7 @@
     state.viewed = scene;
     const reference = scene.images.find(image => image.source === "raise");
     const generated = scene.images.filter(image => image.source !== "raise");
+    const pilot = cohort.value === "pilot";
     state.counterpart = generated.some(image => image.source === preferred) ? preferred : generated[0]?.source;
     byId("inspector-title").textContent = scene.title;
     const prompt = typeof scene.prompt === "string" ? scene.prompt.trim() : "";
@@ -119,7 +126,10 @@
     byId("scene-ref").textContent = "Scene " + scene.id;
     byId("scene-position").textContent = (state.scenes.indexOf(scene) + 1) + " / " + state.scenes.length;
     imageInto("real-image", reference, scene.title + ", RAISE camera photograph");
+    byId("real-source").textContent = pilot ? "RAISE · Default RAW" : "RAISE · Camera JPEG";
     byId("real-metric").textContent = metricLabel(reference);
+    byId("metric-explainer").textContent = "Entropy measures tonal variety. Edge density is the share of pixels with sharp brightness changes. Values use the " +
+      (pilot ? "512 px pilot images." : "224 px full-study images.");
     const strip = byId("generator-strip");
     strip.replaceChildren();
     for (const entry of generated) {
@@ -150,43 +160,71 @@
   byId("prev-scene").addEventListener("click", () => stepScene(-1));
   byId("next-scene").addEventListener("click", () => stepScene(1));
   byId("compare").addEventListener("click", event => inspect(state.shown[0], event.currentTarget));
+
+  function activateCohort() {
+    const pilot = cohort.value === "pilot";
+    const data = manifest[cohort.value];
+    state.scenes = data.scenes;
+    state.all = [];
+    state.mode = "all";
+    state.generator = "";
+    state.viewed = null;
+    state.counterpart = null;
+    sourceNames.clear();
+    sceneById.clear();
+    select.replaceChildren(new Option("All generators", ""));
+    for (const source of data.sources) {
+      sourceNames.set(source.id, source.label);
+      if (source.id !== "raise") select.append(new Option(source.label, source.id));
+    }
+    for (const scene of state.scenes) {
+      sceneById.set(scene.id, scene);
+      for (const image of scene.images) {
+        state.all.push({
+          id: scene.id + "/" + image.source,
+          src: new URL(image.src, document.baseURI).href,
+          sceneId: scene.id,
+          source: image.source,
+          label: sourceName(image.source),
+          title: scene.title,
+          tileIndex: state.all.length,
+        });
+      }
+    }
+    byId("medallion-line").textContent = pilot ? "FakePic" : "Full";
+    byId("medallion-subline").textContent = pilot ? "1K" : "study";
+    atlas?.destroy();
+    atlas = window.SceneBubbles.mount(byId("bubble-host"), {
+      preview: data.preview, onPick: item => inspect(item), onHover: item => caption(item),
+    });
+    applyFilter();
+  }
+
   async function start() {
     try {
       const injected = window.SCENETRACE_DATA;
-      const data = injected || await fetch(new URL("data/manifest.json?v=2", document.baseURI)).then(response => {
+      manifest = injected || await fetch(new URL("data/manifest.json?v=3", document.baseURI)).then(response => {
         if (!response.ok) throw new Error("Manifest unavailable");
         return response.json();
       });
-      if (!Array.isArray(data.scenes) || !Array.isArray(data.sources) || !data.release) throw new Error("Invalid atlas manifest");
-      state.scenes = data.scenes;
-      state.all = [];
-      sourceNames.clear();
-      sceneById.clear();
-      select.replaceChildren(new Option("All generators", ""));
-      for (const source of data.sources) {
-        sourceNames.set(source.id, source.label);
-        if (source.id !== "raise") select.append(new Option(source.label, source.id));
-      }
-      for (const scene of state.scenes) {
-        sceneById.set(scene.id, scene);
-        for (const image of scene.images) {
-          state.all.push({ id: scene.id + "/" + image.source, src: new URL(image.src, document.baseURI).href, sceneId: scene.id, source: image.source, label: sourceName(image.source), title: scene.title, tileIndex: state.all.length });
-        }
-      }
-      byId("total-images").textContent = formatted(data.release.images);
-      byId("total-scenes").textContent = formatted(data.release.scenes);
-      byId("total-generators").textContent = formatted(data.release.generators);
-      byId("sample-description").textContent = "The atlas shows " + formatted(state.all.length) + " images from " + formatted(state.scenes.length) + " complete scenes. The primary dataset contains " + formatted(data.release.images) + " images across " + formatted(data.release.scenes) + " matched scenes. Filter the atlas by source, then select a photo to compare all ten views of its scene.";
+      if (!["pilot", "expansion"].every(key => {
+        const data = manifest?.[key];
+        return Array.isArray(data?.scenes) && Array.isArray(data.sources) && data.release;
+      })) throw new Error("Invalid atlas manifest");
+      const {images, scenes, generators} = manifest.pilot.release;
+      byId("total-images").textContent = formatted(images);
+      byId("total-scenes").textContent = formatted(scenes);
+      byId("total-generators").textContent = formatted(generators);
       if (!window.SceneBubbles?.mount) throw new Error("Atlas renderer unavailable");
-      if (atlas) atlas.destroy();
-      atlas = window.SceneBubbles.mount(byId("bubble-host"), { preview: data.preview, onPick: item => inspect(item), onHover: item => caption(item) });
+      activateCohort();
+      cohort.disabled = false;
       byId("load-error").hidden = true;
-      applyFilter();
     } catch (error) {
       console.error("SceneTrace could not load.", error);
       byId("load-error").hidden = false;
       byId("count").textContent = "Atlas unavailable";
       byId("compare").disabled = true;
+      cohort.disabled = true;
     }
   }
   byId("retry").addEventListener("click", start);

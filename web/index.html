@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f8f5">
-  <meta name="description" content="Explore matched camera photographs and AI-generated images in the SceneTrace-10k dataset.">
-  <title>SceneTrace — Image Atlas</title>
+  <meta name="description" content="Compare camera photographs and AI-generated images in FakePic-1K and the 859-scene full study.">
+  <title>FakePic-1K — Image Atlas</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="streamlit-bridge.js?v=2" defer></script>
   <script src="bubbles.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#atlas">Skip to the image atlas</a>
@@ -18,7 +18,7 @@
     <section class="intro" aria-labelledby="intro-title">
       <header class="masthead">
         <div class="shell masthead-in">
-          <a class="wordmark" href="#top" aria-label="SceneTrace home"><span class="orbit-logo" aria-hidden="true"><i></i><i></i><i></i></span>SceneTrace</a>
+          <a class="wordmark" href="#top" aria-label="FakePic home"><span class="orbit-logo" aria-hidden="true"><i></i><i></i><i></i></span>FakePic</a>
           <nav aria-label="Main navigation">
             <a class="nav-current" href="#atlas">Image atlas <span aria-hidden="true">↓</span></a>
             <button class="nav-link js-notes" type="button">Dataset notes <span aria-hidden="true">↗</span></button>
@@ -27,26 +27,26 @@
       </header>
       <div class="shell intro-story">
         <div class="intro-copy">
-          <p class="project-name">SceneTrace-10k</p>
-          <h1 id="intro-title">One scene.<br><em>Ten perspectives.</em></h1>
-          <p class="lede">Explore one camera photograph and nine AI interpretations of the same scene, side by side.</p>
+          <p class="project-name">FakePic-1K</p>
+          <h1 id="intro-title">One scene.<br><em>Eleven views.</em></h1>
+          <p class="lede">Compare a camera photograph with ten AI interpretations, including a FLUX image made by our team.</p>
         </div>
         <figure class="cover-figure">
           <div class="orbits">
             <div class="orbit-line orbit-a" aria-hidden="true"></div><div class="orbit-line orbit-b" aria-hidden="true"></div>
-            <img class="cover-photo primary-photo" src="media/r000da54ft--raise.webp" width="224" height="224" alt="The original RAISE photograph of cherry blossoms by a sports field">
-            <img class="cover-photo satellite satellite-a" src="media/r000da54ft--dalle3.webp" width="224" height="224" alt="DALL·E 3 interpretation of the same cherry-blossom scene">
-            <img class="cover-photo satellite satellite-b" src="media/r000da54ft--midjourney-v5.webp" width="224" height="224" alt="Midjourney v5 interpretation of the cherry blossoms">
-            <img class="cover-photo satellite satellite-c" src="media/r000da54ft--stable-diffusion-xl.webp" width="224" height="224" alt="Stable Diffusion XL interpretation of the cherry blossoms">
-            <img class="cover-photo satellite satellite-d" src="media/r000da54ft--firefly.webp" width="224" height="224" alt="Adobe Firefly interpretation of the cherry blossoms">
+            <img class="cover-photo primary-photo" src="media/pilot/r000da54ft--raise.webp" width="224" height="224" alt="RAISE photograph of cherry blossoms by a sports field">
+            <img class="cover-photo satellite satellite-a" src="media/pilot/r000da54ft--dalle3.webp" width="224" height="224" alt="DALL·E 3 interpretation of the same cherry-blossom scene">
+            <img class="cover-photo satellite satellite-b" src="media/pilot/r000da54ft--midjourney-v5.webp" width="224" height="224" alt="Midjourney v5 interpretation of the cherry blossoms">
+            <img class="cover-photo satellite satellite-c" src="media/pilot/r000da54ft--stable-diffusion-xl.webp" width="224" height="224" alt="Stable Diffusion XL interpretation of the cherry blossoms">
+            <img class="cover-photo satellite satellite-d" src="media/pilot/r000da54ft--flux1-schnell.webp" width="224" height="224" alt="The team's FLUX.1-schnell interpretation of the cherry blossoms">
           </div>
           <figcaption>Blossoms by the sports field</figcaption>
         </figure>
       </div>
       <div class="shell intro-bottom">
-        <div class="release" aria-label="Full primary dataset">
-          <span class="release-label">Primary dataset</span>
-          <dl><div><dt>Images</dt><dd id="total-images">8,590</dd></div><div><dt>Scenes</dt><dd id="total-scenes">859</dd></div><div><dt>Generators</dt><dd id="total-generators">9</dd></div></dl>
+        <div class="release" aria-label="Full FakePic-1K pilot inventory">
+          <span class="release-label">Pilot dataset</span>
+          <dl><div><dt>Images</dt><dd id="total-images">880</dd></div><div><dt>Scenes</dt><dd id="total-scenes">80</dd></div><div><dt>Generators</dt><dd id="total-generators">10</dd></div></dl>
         </div>
         <a class="explore-link" href="#atlas">Explore the atlas <span aria-hidden="true">↓</span></a>
       </div>
@@ -55,18 +55,19 @@
       <div class="exhibit-tools">
         <div class="section-name"><h2 id="atlas-title">Image atlas</h2><div id="count" role="status" aria-live="polite">Loading atlas…</div></div>
         <div class="filter-tools">
+          <label class="cohort-select atlas-select" for="cohort"><select id="cohort" aria-label="Choose the dataset cohort" disabled><option value="pilot">FakePic-1K</option><option value="expansion">Full study</option></select><span class="chevron" aria-hidden="true"></span></label>
           <div class="segment" role="group" aria-label="Image source">
             <button type="button" data-filter="all" aria-pressed="true">All sources</button>
             <button type="button" data-filter="camera" aria-pressed="false">Camera</button>
             <button type="button" data-filter="ai" aria-pressed="false">AI</button>
           </div>
-          <label class="generator-select" for="generator"><select id="generator" aria-label="Filter by generator" disabled><option value="">All generators</option></select><span class="chevron" aria-hidden="true"></span></label>
+          <label class="generator-select atlas-select" for="generator"><select id="generator" aria-label="Filter by generator" disabled><option value="">All generators</option></select><span class="chevron" aria-hidden="true"></span></label>
         </div>
       </div>
       <div class="field">
         <div class="stage">
           <div id="bubble-host" aria-label="Interactive photographic atlas"></div>
-          <div class="medallion" aria-hidden="true"><strong>Scene<br>Trace-10k</strong></div>
+          <div class="medallion" aria-hidden="true"><strong><span id="medallion-line">FakePic</span><br><span id="medallion-subline">1K</span></strong></div>
           <div id="load-error" class="load-error" role="alert" hidden><p>The photo collection could not load.</p><button type="button" id="retry">Try again</button></div>
         </div>
         <div class="field-foot">
@@ -81,10 +82,10 @@
       <h2 id="inspector-title">Matched scene</h2>
       <p id="scene-prompt" class="scene-prompt"></p>
       <div class="image-pair">
-        <figure><div class="pair-head"><span class="swatch real"></span>Camera photograph</div><img id="real-image" alt=""><figcaption><span>RAISE</span><span id="real-metric"></span></figcaption></figure>
+        <figure><div class="pair-head"><span class="swatch real"></span>Camera photograph</div><img id="real-image" alt=""><figcaption><span id="real-source">RAISE</span><span id="real-metric"></span></figcaption></figure>
         <figure><div class="pair-head"><span class="swatch generated"></span>AI interpretation</div><img id="ai-image" alt=""><figcaption><span id="ai-source"></span><span id="ai-metric"></span></figcaption></figure>
       </div>
-      <p class="metric-explainer" id="metric-explainer" hidden>Entropy measures uncertainty in grayscale intensity. A higher value means a pixel’s tone is harder to predict.</p>
+      <p class="metric-explainer" id="metric-explainer" hidden></p>
       <div class="source-strip" aria-label="Compare the camera photo with a generator"><div class="strip-label">Compare generator</div><div id="generator-strip" role="group" aria-label="Choose an AI counterpart"></div></div>
       <div class="inspector-foot"><span id="scene-ref"></span><div class="scene-nav"><button type="button" id="prev-scene" aria-label="Previous scene">←</button><span id="scene-position"></span><button type="button" id="next-scene" aria-label="Next scene">→</button></div></div>
     </div>
@@ -92,11 +93,12 @@
   <dialog id="notes" class="sheet note-sheet" aria-labelledby="notes-title">
     <div class="sheet-inner"><div class="sheet-top"><span>Dataset notes</span><button type="button" class="close" data-close aria-label="Close dataset notes">×</button></div>
       <h2 id="notes-title">Behind the atlas.</h2>
-      <p class="lead">What stays recognizable when nine generators interpret the same photographed scene?</p>
-      <p>Each scene pairs one RAISE camera photograph with nine Synthbuster images linked by a shared scene description. Compare them side by side to study composition, detail and texture.</p>
-      <div class="note-block"><h3>Exhibit selection</h3><p id="sample-description">The atlas displays a curated selection of complete scenes from the 859-scene primary dataset.</p></div>
+      <p class="lead">What changes when AI recreates a photographed scene?</p>
+      <div class="note-block"><h3>FakePic-1K pilot</h3><p>880 images across 80 scenes. Each pairs a RAISE photograph with nine Synthbuster images and one team-generated FLUX.1-schnell image. The atlas shows 440 thumbnails from 40 reviewed pilot scenes.</p></div>
+      <div class="note-block"><h3>Full study</h3><p>8,590 primary images across 859 scenes, with nine Synthbuster generators. The atlas shows 440 thumbnails from 44 reviewed scenes and uses the camera-embedded JPEG as the reference. The study also tested two RAW renderings, for 10,388 normalized files including the extra FLUX images.</p><div class="links"><a href="https://github.com/abdullahkhn77/DATA602_Fall2026_Group8" target="_blank" rel="noopener noreferrer">Study methodology ↗</a></div></div>
       <div class="note-block"><h3>Camera photographs</h3><p>© 2014 MMLAB. Dang-Nguyen et al., <cite>RAISE: A Raw Images Dataset for Digital Image Forensics</cite> (ACM MMSys, 2015). Display copies are resized derivatives for non-commercial educational use.</p><div class="links"><a href="http://mmlab.science.unitn.it/RAISE/" target="_blank" rel="noopener noreferrer">Original RAISE site ↗</a><a href="licenses/RAISE_License.pdf" target="_blank" rel="noopener noreferrer">Full RAISE license ↗</a></div></div>
       <div class="note-block"><h3>AI-generated images</h3><p>Quentin Bammey, <cite>Synthbuster: Towards Detection of Diffusion Model Generated Images</cite> (2023). Resized display copies are shared under CC BY-NC-SA 4.0.</p><div class="links"><a href="https://zenodo.org/records/10066460" target="_blank" rel="noopener noreferrer">Synthbuster archive ↗</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 ↗</a></div></div>
+      <div class="note-block"><h3>FLUX pilot images</h3><p>DATA602 Group 8 generated the FLUX.1-schnell counterparts from the shared scene descriptions.</p></div>
     </div>
   </dialog>
 </body>

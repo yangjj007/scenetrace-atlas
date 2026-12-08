@@ -2,7 +2,13 @@
 
 ## Scope
 
-The gallery shows 44 reviewed complete scenes from the 859-scene primary release, with one camera image and nine generated images per scene. A bubble identifies one image. Circle size and screen position are compositional. The sample supports inspecting individual comparisons and does not estimate a detector’s accuracy.
+The default gallery shows 40 reviewed complete scenes from the 80-scene FakePic-1K pilot. Each has one RAISE photograph and ten generated images, including one team-generated FLUX.1-schnell counterpart. The Full study switch opens the original gallery of 44 reviewed complete scenes from the 859-scene expansion, with nine generated images per scene. A bubble identifies one image. Circle size and screen position are compositional. The samples support inspecting individual comparisons.
+
+## Pilot update
+
+The final report uses FakePic-1K for the 880-image pilot and reports the 8,590-image primary expansion separately. Checked the updated report against the course repository and the private Hugging Face release. Counted 80 complete scene families and matched all 880 pilot feature rows to the pilot manifest. Reviewed candidate contact sheets, kept 32 scenes from the report mosaic, and selected eight other pilot scenes to keep the public exhibit at 440 images across 40 complete families. Each displayed pilot PNG matched the checksum in the pilot manifest before resizing.
+
+Verified the dimensions and attribution on all 880 public exhibit thumbnails across the two cohorts. For the pilot's cherry-blossom scene, independently recomputed 7.6652 bits and 4.38% edge density for the RAISE photograph, and 7.6437 bits and 2.76% for the FLUX image, on the 512 × 512 pilot PNGs. The expansion values below use the 224 × 224 study PNGs.
 
 ## Design choice
 
