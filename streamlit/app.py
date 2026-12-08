@@ -6,19 +6,21 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 WEB = Path(__file__).resolve().parents[1]
-st.set_page_config(page_title="SceneTrace · Image Atlas", page_icon="◉", layout="wide")
+st.set_page_config(page_title="FakePic-1K · Image Atlas", page_icon="◉", layout="wide")
 
 @st.cache_data(show_spinner=False)
 def load_exhibit():
     manifest = json.loads((WEB / "data" / "manifest.json").read_text(encoding="utf-8"))
-    sources = {entry["id"] for entry in manifest["sources"]}
-    scene_ids = {scene["id"] for scene in manifest["scenes"]}
-    if len(scene_ids) != len(manifest["scenes"]):
-        raise ValueError("Duplicate scene in the exhibit.")
-    for scene in manifest["scenes"]:
-        views = [image["source"] for image in scene["images"]]
-        if len(views) != len(sources) or set(views) != sources:
-            raise ValueError(f"Incomplete set of sources for {scene['id']}.")
+    for key in ("pilot", "expansion"):
+        cohort = manifest[key]
+        sources = {entry["id"] for entry in cohort["sources"]}
+        scene_ids = {scene["id"] for scene in cohort["scenes"]}
+        if len(scene_ids) != len(cohort["scenes"]):
+            raise ValueError(f"Duplicate scene in {key}.")
+        for scene in cohort["scenes"]:
+            views = [image["source"] for image in scene["images"]]
+            if len(views) != len(sources) or set(views) != sources:
+                raise ValueError(f"Incomplete {key} sources for {scene['id']}.")
     return manifest
 
 st.markdown("""
