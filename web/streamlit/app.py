@@ -6,7 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 WEB = Path(__file__).resolve().parents[1]
-st.set_page_config(page_title="FakePic-1K · Image Atlas", page_icon="◉", layout="wide")
+st.set_page_config(page_title="FakePic · Image Atlas", page_icon="◉", layout="wide")
 
 @st.cache_data(show_spinner=False)
 def load_exhibit():

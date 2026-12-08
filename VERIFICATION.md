@@ -2,7 +2,7 @@
 
 ## Scope
 
-The default gallery shows 40 reviewed complete scenes from the 80-scene FakePic-1K pilot. Each has one RAISE photograph and ten generated images, including one team-generated FLUX.1-schnell counterpart. The Full study switch opens the original gallery of 44 reviewed complete scenes from the 859-scene expansion, with nine generated images per scene. A bubble identifies one image. Circle size and screen position are compositional. The samples support inspecting individual comparisons.
+The default gallery shows 44 reviewed complete scenes from the 859-scene full study, with nine generated images per scene. The FakePic-1K option shows 40 reviewed complete scenes from the 80-scene pilot, where each scene adds one team-generated FLUX.1-schnell counterpart. A bubble identifies one image. Circle size and screen position are compositional. The samples support inspecting individual comparisons.
 
 ## Pilot update
 
