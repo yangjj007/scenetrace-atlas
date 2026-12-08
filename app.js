@@ -211,10 +211,12 @@
         const data = manifest?.[key];
         return Array.isArray(data?.scenes) && Array.isArray(data.sources) && data.release;
       })) throw new Error("Invalid atlas manifest");
-      const {images, scenes, generators} = manifest.pilot.release;
+      const {images, scenes} = manifest.expansion.release;
+      const models = new Set([...manifest.expansion.sources, ...manifest.pilot.sources]
+        .map(source => source.id).filter(id => id !== "raise"));
       byId("total-images").textContent = formatted(images);
       byId("total-scenes").textContent = formatted(scenes);
-      byId("total-generators").textContent = formatted(generators);
+      byId("total-models").textContent = formatted(models.size);
       if (!window.SceneBubbles?.mount) throw new Error("Atlas renderer unavailable");
       activateCohort();
       cohort.disabled = false;

@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>FakePic-1K · Streamlit edition</title>
+  <title>FakePic · Streamlit edition</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
   <style>html,body,#root{margin:0;min-height:100%;background:#f7f7f3}#boot{max-width:640px;padding:10vh 7vw;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202327}a{color:#254d82}</style>
 </head><body>
-<div id="root"><div id="boot"><h1>FakePic-1K</h1><p>Starting the Streamlit runtime…</p><a href="../">Open the lightweight atlas</a></div></div>
+<div id="root"><div id="boot"><h1>FakePic</h1><p>Starting the Streamlit runtime…</p><a href="../">Open the lightweight atlas</a></div></div>
 <script type="module">
 const root = document.getElementById("root");
 try {
   const [{mount}, htmlResponse] = await Promise.all([
     import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js"),
-    fetch("../index.html?v=3")
+    fetch("../index.html?v=4")
   ]);
   if (!htmlResponse.ok) throw Error("Cannot load exhibit");
   const base = new URL("../", location.href).href;
@@ -22,7 +22,7 @@ try {
   mount({
     entrypoint: "web/streamlit/app.py",
     files: {
-      "web/streamlit/app.py": {url: new URL("app.py?v=3", location.href).href},
+      "web/streamlit/app.py": {url: new URL("app.py?v=4", location.href).href},
       "web/index.html": index,
       "web/data/manifest.json": {url: new URL("data/manifest.json?v=3", base).href}
     },
